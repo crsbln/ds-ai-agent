@@ -58,7 +58,7 @@ Status on 2026-11-27. This was a delegated pass by Claude; the owner's own revie
 - **`llm_config.py` has a new `ollama` provider** that needs no API key. The four cloud providers work as before. `test_llm_config.py` has three new tests; run all nine with `uv run python -m unittest test_llm_config`.
 - **Notebook 2 (the exercise): all eight tasks are solved.** Additions: a read-only guard for the SQL tool (exactly one `SELECT`, nothing else), a test of the judge itself, and the same five test questions on a smaller model (`qwen3.5:2b`) to see what model size changes.
 - **Notebooks 3 to 7 pass a step limit** (`recursion_limit: 12`) to every agent run. The built-in limit is about 10,000 steps, which would not stop a model that keeps asking for tools.
-- Cells marked **Extra** and notes that start with **Our run** are additions. The lesson text and the lesson code are unchanged apart from the step limit.
+- Cells marked **Extra** and notes that start with **Our run** are additions. The lesson text is unchanged. The lesson code is unchanged apart from two things: the step limit, and one `print` in notebook 6 that shows the server file's path relative to this folder instead of the full local path.
 - The taxi data (`yellow_tripdata_2026-01.parquet`, 64 MB) and `taxi.db` are downloaded and built by notebook 2 and are not in the repository.
 
 ## Setup
