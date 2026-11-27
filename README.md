@@ -50,6 +50,17 @@ Notebooks 5 to 7 are **optional extensions**. They build on the core path and ca
 | [**pyproject.toml**](pyproject.toml)                | Project configuration and dependencies.                                        |
 | [**uv.lock**](uv.lock)                              | Pinned dependency lock file.                                                   |
 
+## My work
+
+Status on 2026-11-27. This was a delegated pass by Claude; the owner's own review is still pending.
+
+- **All seven notebooks are executed** top to bottom, with their outputs saved. They ran on a small local model (`qwen3.5:4b` through Ollama), not on Groq. A note at the top of each notebook says so.
+- **`llm_config.py` has a new `ollama` provider** that needs no API key. The four cloud providers work as before. `test_llm_config.py` has three new tests; run all nine with `uv run python -m unittest test_llm_config`.
+- **Notebook 2 (the exercise): all eight tasks are solved.** Additions: a read-only guard for the SQL tool (exactly one `SELECT`, nothing else), a test of the judge itself, and the same five test questions on a smaller model (`qwen3.5:2b`) to see what model size changes.
+- **Notebooks 3 to 7 pass a step limit** (`recursion_limit: 12`) to every agent run. The built-in limit is about 10,000 steps, which would not stop a model that keeps asking for tools.
+- Cells marked **Extra** and notes that start with **Our run** are additions. The lesson text and the lesson code are unchanged apart from the step limit.
+- The taxi data (`yellow_tripdata_2026-01.parquet`, 64 MB) and `taxi.db` are downloaded and built by notebook 2 and are not in the repository.
+
 ## Setup
 
 Use [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.13.5 or newer
@@ -123,6 +134,7 @@ cp .env.example .env
 - **Mistral (alternative):** Set `MISTRAL_API_KEY` from [Mistral AI](https://console.mistral.ai/api-keys); the default is `MISTRAL_MODEL=ministral-14b-latest`.
 - **OpenRouter (optional):** Set `OPENROUTER_API_KEY`. The default `google/gemma-4-26b-a4b-it:free` has `openrouter/free` as a server-side backup, configured by `OPENROUTER_FALLBACK_MODEL`. Free accounts currently share [50 requests/day across free models](https://openrouter.ai/pricing); changing models does not reset this quota.
 - **Google AI Studio (optional):** Set `GOOGLE_API_KEY` and `GOOGLE_MODEL=gemma-4-26b-a4b-it` for direct [Gemma access](https://ai.google.dev/gemma/docs/core/gemma_on_gemini_api), independent of OpenRouter. Free [rate limits](https://ai.google.dev/gemini-api/docs/rate-limits) vary by project and model; use only non-sensitive exercise data on the free tier.
+- **Ollama (local, optional):** Set `LLM_PROVIDER=ollama`. No key and no account: the model runs on your own computer through [Ollama](https://ollama.com). Defaults: `OLLAMA_MODEL=qwen3.5:4b` and `OLLAMA_BASE_URL=http://localhost:11434`. The model must support tool calling. Local calls get a longer timeout (300 seconds) and the model's hidden "thinking" text is switched off.
 
 `llm_config.py` uses `init_chat_model` to select the native adapter. Prompts and application logic stay the same; `*_MODEL` overrides the selected model. Calls have a 30-second timeout, no automatic retries, and a bounded output budget. A different model must support the tools or structured outputs the exercise needs. Restart the kernel after editing `.env`.
 
